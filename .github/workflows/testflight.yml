@@ -19,6 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Select Xcode
+        # 2027-04부터 App Store 업로드는 iOS 27 SDK(Xcode 27) 이상 필요. 설치된 것 중 가장 높은 27.x를 고른다.
+        env:
+          XCODE_MAJOR: "27"
+        run: |
+          echo "Installed Xcodes:"; ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_${XCODE_MAJOR}*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          if [ -z "$XC" ]; then echo "::error::Xcode ${XCODE_MAJOR} not installed on this runner image"; exit 1; fi
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
