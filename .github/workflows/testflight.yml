@@ -30,6 +30,13 @@ jobs:
       - name: Generate iOS project (Expo prebuild)
         run: npx expo prebuild --platform ios --clean --no-install
 
+      - name: Set build number
+        # Expo prebuild는 Info.plist에 CFBundleVersion을 고정값으로 쓰므로 실행 번호로 덮어쓴다.
+        run: |
+          PLIST=$(ls ios/*/Info.plist | grep -v Pods | head -1)
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" "$PLIST"
+          echo "$PLIST CFBundleVersion=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")"
+
       - name: Install CocoaPods
         working-directory: ios
         run: pod install
