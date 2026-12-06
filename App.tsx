@@ -10,7 +10,7 @@ export default function App() {
       <Text style={styles.title}>Hello Fu9ue</Text>
       <Text style={styles.subtitle}>Mac 없이 빌드한 앱</Text>
       <Pressable style={styles.button} onPress={() => setCount((c) => c + 1)}>
-        <Text style={styles.buttonText}>한 번 더 ({count}) · v2</Text>
+        <Text style={styles.buttonText}>한 번 더 ({count}) · v3</Text>
       </Pressable>
       <StatusBar style="auto" />
     </View>
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 12,
-    backgroundColor: '#111',
+    backgroundColor: '#4F46E5',
   },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
 });
