@@ -10,7 +10,7 @@ export default function App() {
       <Text style={styles.title}>Hello Fu9ue</Text>
       <Text style={styles.subtitle}>Mac 없이 빌드한 앱</Text>
       <Pressable style={styles.button} onPress={() => setCount((c) => c + 1)}>
-        <Text style={styles.buttonText}>눌러보기 ({count})</Text>
+        <Text style={styles.buttonText}>한 번 더 ({count}) · v2</Text>
       </Pressable>
       <StatusBar style="auto" />
     </View>
