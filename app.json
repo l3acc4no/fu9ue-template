@@ -1,13 +1,18 @@
 {
   "expo": {
-    "name": "fu9ue-template",
+    "name": "Fu9ue Template",
     "slug": "fu9ue-template",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.doitlab.fu9ue.template",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
